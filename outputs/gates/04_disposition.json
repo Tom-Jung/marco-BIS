@@ -1,0 +1,13 @@
+{
+  "gate": "04_disposition",
+  "status": "pending",
+  "timestamp": "",
+  "reviewer": "Youngho Jung",
+  "rationale": "",
+  "alternatives_considered": [],
+  "override_flag": false,
+  "summary": {
+    "action": "archive",
+    "promote_to_lib": false
+  }
+}

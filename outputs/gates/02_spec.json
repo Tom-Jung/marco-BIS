@@ -1,0 +1,35 @@
+{
+  "gate": "02_spec",
+  "status": "approved",
+  "timestamp": "2026-12-21T09:15:00+00:00",
+  "reviewer": "Youngho Jung",
+  "rationale": "한국 물가의 이원적 동학(기저 수요 vs 공급 충격) 분해를 위해 2개 요인(r=2)과 Factor VAR(1, p=1) 구조 채택. MCMC 수렴성 및 Gate 3 진단 신뢰도 확보를 위해 n_iter=2000, burn_in=1000, thin=2(유효 표본 500 draws) 설정 승인.",
+  "alternatives_considered": [
+    {
+      "option": "Option B",
+      "spec": "r=1, p=1, standardize=True, n_iter=1000, burn_in=200, thin=1",
+      "rejection_reason": "수요 압력과 비용인상 충격이 단일 요인에 혼재되어 잔차 분산 확대 위험"
+    },
+    {
+      "option": "Option C",
+      "spec": "r=3, p=1, standardize=True, n_iter=3000, burn_in=1000, thin=2",
+      "rejection_reason": "39개 품목 표본에서 제3요인의 고유값 미미 및 과적합/MCMC 수렴성 저하 우려"
+    },
+    {
+      "option": "Option D",
+      "spec": "r=2, p=4 (Factor VAR(4))",
+      "rejection_reason": "dfm.py 라이브러리의 companion form 확장 선행 필요로 현 단계 배제"
+    }
+  ],
+  "override_flag": false,
+  "summary": {
+    "model_class": "bayesian_dfm",
+    "n_factors": 2,
+    "lags": 1,
+    "standardize": true,
+    "n_iter": 2000,
+    "burn_in": 1000,
+    "thin": 2,
+    "effective_draws": 500
+  }
+}

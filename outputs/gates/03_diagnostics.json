@@ -1,0 +1,15 @@
+{
+  "gate": "03_diagnostics",
+  "status": "pending",
+  "timestamp": "",
+  "reviewer": "Youngho Jung",
+  "rationale": "",
+  "alternatives_considered": [],
+  "override_flag": false,
+  "revision_count": 0,
+  "summary": {
+    "max_eigenvalue": null,
+    "convergence_check": "",
+    "economic_sensibility": ""
+  }
+}
