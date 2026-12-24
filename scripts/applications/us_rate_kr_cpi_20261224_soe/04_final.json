@@ -1,0 +1,47 @@
+{
+  "run_id": "us_rate_kr_cpi_20261224_soe",
+  "gate": "04_final",
+  "status": "RESEARCH_COMPLETE_WITH_ROBUSTNESS",
+  "preferred_technical_model": "us_rate_kr_cpi_20261224_soe_base",
+  "depends_on_gate3_sha256": "04c8a418971328daf3043c88f92e10ad35cd84057c043babe2bb9792d9203969",
+  "conclusion_sha256": "4ec4194dca0d30c46f40bb2224977e7ab7f5668dcd9769af7fc52cb20041c5de",
+  "gate3_subruns_sha256": {
+    "baseline": "04c8a418971328daf3043c88f92e10ad35cd84057c043babe2bb9792d9203969",
+    "rob_macro": "32dfd43d427f34938211fce15c2910a219192ca2343646247fad8bed696d8c5c",
+    "rob_no_exog": "eb99fca5413b24abccee356a50a6d6cab7ea4af1710f46f1b9b51f979feb1d17"
+  },
+  "subrun_final_sha256": {
+    "baseline": "3e2f211aa23a01f6917607ed58a83d1115d8c63d1e6df2eba39c290fd391c49c",
+    "rob_macro": "6b9d3090ad2913ebff070bea452fa62f941fda86d151dfed641320e83b13b6f4",
+    "rob_no_exog": "9627b586d82e5f40cc69928f3574d2911c59cdc9aebcfb514e2ff7553a5da6cd"
+  },
+  "selection_summary": {
+    "preferred_technical_model": {
+      "name": "baseline (SOE Financial-First + Exog)",
+      "run_id": "us_rate_kr_cpi_20261224_soe_base",
+      "reasons": [
+        "SOE financial-first ordering conforms to asset pricing theory (flexible FX adjustment).",
+        "Exogenous controls (OIL_WTI, VIX) resolve the negative FX anomaly (KRW depreciation +0.1835% on impact).",
+        "Best statistical fit (AIC -9.2680, BIC -7.3514), full stability (roots > 1.1471), white residuals (p=0.1180).",
+        "Price puzzle identified, quantified (+0.0822% cum 12m), and documented with APPROVED_WITH_CAVEATS."
+      ]
+    },
+    "rejected_or_warned_models": {
+      "rob_macro": "Warned alternative: Macro-first ordering has identical US rate IRFs under Cholesky shock 1, but ordering FX after slow-moving IP/CPI lacks structural justification in open-economy asset pricing.",
+      "rob_no_exog": "Rejected alternative: Omitting exogenous controls produces severe fx_sign_anomaly (-0.0422% on impact) and significantly poorer fit (AIC -8.9079)."
+    }
+  },
+  "artifacts_sha256": {
+    "conclusion": "4ec4194dca0d30c46f40bb2224977e7ab7f5668dcd9769af7fc52cb20041c5de",
+    "baseline_02_spec": "33d191bf71517ea672939f015bb0c4a076ff7226500975b29f3f38e265f6483e",
+    "baseline_03_diagnostics": "04c8a418971328daf3043c88f92e10ad35cd84057c043babe2bb9792d9203969",
+    "baseline_04_final": "3e2f211aa23a01f6917607ed58a83d1115d8c63d1e6df2eba39c290fd391c49c",
+    "rob_macro_02_spec": "5db61672f9a6ab058fbf419732cd75eab6906d99ec9512095adab2d6e2d18406",
+    "rob_macro_03_diagnostics": "32dfd43d427f34938211fce15c2910a219192ca2343646247fad8bed696d8c5c",
+    "rob_macro_04_final": "6b9d3090ad2913ebff070bea452fa62f941fda86d151dfed641320e83b13b6f4",
+    "rob_no_exog_02_spec": "938849dcedca38628ca7d333655cc664c696900541710233d604f55ed064384e",
+    "rob_no_exog_03_diagnostics": "eb99fca5413b24abccee356a50a6d6cab7ea4af1710f46f1b9b51f979feb1d17",
+    "rob_no_exog_04_final": "9627b586d82e5f40cc69928f3574d2911c59cdc9aebcfb514e2ff7553a5da6cd"
+  },
+  "sealed_at_utc": "2026-12-24T09:30:51.466729+00:00"
+}

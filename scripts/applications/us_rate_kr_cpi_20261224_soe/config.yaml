@@ -1,0 +1,107 @@
+# Configuration for US Monetary Tightening Spillover to Korean CPI & Macroeconomy (SOE VAR)
+# Application ID: us_rate_kr_cpi_20261224_soe
+
+application:
+  id: "us_rate_kr_cpi_20261224_soe"
+  title: "US Monetary Policy Tightening Spillovers to Korean CPI and Macroeconomy in an SOE Framework"
+  subtitle: "Small Open Economy VAR(4) with Cholesky recursive identification, comparing domestic ordering and exogenous global controls (WTI Oil, VIX)"
+  status: "RESEARCH_COMPLETE_WITH_ROBUSTNESS"
+  preferred_technical_model: "us_rate_kr_cpi_20261224_soe_base"
+
+# --- Data Specifications ---
+data:
+  sample_start: "2010-01"
+  sample_end: "2026-10"
+  effective_sample_start: "2010-02"
+  effective_sample_end: "2026-10"
+  frequency: "M"
+  n_obs_transformed: 201
+
+  endogenous_series:
+    - id: "US_FEDFUNDS"
+      source: "data/fred_md/dataset.csv"
+      description: "Effective Federal Funds Rate"
+      transform: "diff"
+    - id: "KRW_USD_EXR"
+      source: "data/staging/krw_usd_exr.csv"
+      description: "KRW/USD Spot Exchange Rate"
+      transform: "log_diff_100"
+    - id: "KR_IP"
+      source: "data/staging/kr_ip.csv"
+      description: "Korea Industrial Production Index (Seasonally Adjusted)"
+      transform: "log_diff_100"
+    - id: "KR_CPI"
+      source: "data/staging/kr_cpi_total.csv"
+      description: "Korea Consumer Price Index (Headline)"
+      transform: "log_diff_100"
+    - id: "KR_POLICY_RATE"
+      source: "data/staging/kr_policy_rate.csv"
+      description: "Bank of Korea Base Policy Rate"
+      transform: "diff"
+
+  exogenous_series:
+    - id: "OIL_WTI"
+      source: "data/staging_exog/oil_wti.csv"
+      description: "WTI Crude Oil Spot Price"
+      transform: "log_diff_100"
+    - id: "VIX"
+      source: "data/staging_exog/vix.csv"
+      description: "CBOE Volatility Index (Global Risk Sentiment Proxy)"
+      transform: "diff"
+
+# --- Model Family & Settings ---
+model:
+  class: "var"
+  lags: 4
+  trend: "c"
+  irf_horizon: 24
+  confidence_level: 0.90
+
+  submodels:
+    baseline:
+      run_id: "us_rate_kr_cpi_20261224_soe_base"
+      name: "Baseline (SOE Financial-First + Exog)"
+      role: "preferred_technical_model"
+      ordering: ["US_FEDFUNDS", "KRW_USD_EXR", "KR_IP", "KR_CPI", "KR_POLICY_RATE"]
+      exogenous: ["OIL_WTI", "VIX"]
+      status: "APPROVED_WITH_CAVEATS"
+      warnings: ["price_puzzle"]
+
+    rob_macro:
+      run_id: "us_rate_kr_cpi_20261224_soe_rob_macro"
+      name: "Robustness 1 (Macro-First Ordering + Exog)"
+      role: "robustness_alternative"
+      ordering: ["US_FEDFUNDS", "KR_IP", "KR_CPI", "KRW_USD_EXR", "KR_POLICY_RATE"]
+      exogenous: ["OIL_WTI", "VIX"]
+      status: "APPROVED_WITH_CAVEATS"
+      warnings: ["price_puzzle"]
+
+    rob_no_exog:
+      run_id: "us_rate_kr_cpi_20261224_soe_rob_no_exog"
+      name: "Robustness 2 (No Exogenous Controls)"
+      role: "rejected_alternative"
+      ordering: ["US_FEDFUNDS", "KRW_USD_EXR", "KR_IP", "KR_CPI", "KR_POLICY_RATE"]
+      exogenous: []
+      status: "APPROVED_WITH_CAVEATS"
+      warnings: ["fx_sign_anomaly", "price_puzzle"]
+
+# --- Structural Identification ---
+identification:
+  method: "cholesky_recursive"
+  shock_variable: "US_FEDFUNDS"
+  structural_assumptions:
+    foreign_block: "US monetary policy is exogenously predetermined relative to domestic Korean shocks on impact."
+    financial_first: "In baseline SOE specification, exchange rates adjust flexibly and instantaneously as fast-moving auction prices."
+    domestic_real_macro: "Industrial production and CPI respond with a one-month lag to domestic policy interest rate shocks."
+
+# --- Diagnostics & Sensibility Thresholds ---
+diagnostics:
+  stability:
+    definition: "Polynomial roots modulus |root| > 1.0 (equivalent to companion matrix eigenvalues < 1.0)"
+    required: true
+  residual_whiteness:
+    test: "Portmanteau / Ljung-Box test"
+    min_p_value: 0.05
+  economic_sensibility:
+    fx_depreciation: "US rate hike should depreciate domestic currency (resp_KRW_USD_EXR > 0 on impact and cum12m)"
+    cpi_response: "Monetary tightening typically leads to contraction in prices; positive response flagged as price puzzle"

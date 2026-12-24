@@ -1,0 +1,133 @@
+{
+  "status": "RESEARCH_AND_POLICY_ANALYSIS_COMPLETE",
+  "completed_at_utc": "2026-12-24T09:30:51.466729+00:00",
+  "sample_window": "2010-02 ~ 2026-10",
+  "effective_n_obs": 201,
+  "preferred_technical_model": "us_rate_kr_cpi_20261224_soe_base",
+  "fx_sign_anomaly_resolved": true,
+  "model_selection_rationale": [
+    "1. Open Economy Asset-Pricing Structure: In a Small Open Economy (SOE), exchange rates adjust flexibly and instantaneously to foreign interest rate shocks (UIP / financial market clearing). Ordering FX immediately after US_FEDFUNDS reflects this fast-moving mechanism (financial-first).",
+    "2. Anomaly Resolution via Global Controls: Including exogenous controls (OIL_WTI, VIX) resolves the severe fx_sign_anomaly observed in the no-exogenous specification (impact flips from -0.0422% to +0.1835%; cum 12m flips from -0.0581% to +0.1685%).",
+    "3. Statistical Fit and Diagnostic Whiteness: Baseline achieves the best information criteria (AIC -9.2680, BIC -7.3514), full polynomial stability (min root modulus 1.1471 > 1.0), and passes residual whiteness (p=0.1180 >= 0.05).",
+    "4. Documented Price Puzzle Caveat: While CPI responds positively (+0.0822% cum 12m), this is diagnosed as an empirical price puzzle / cost-push import price pass-through, sealed with APPROVED_WITH_CAVEATS."
+  ],
+  "alternative_models_evaluation": {
+    "rob_macro": {
+      "model_name": "Robustness 1 (Macro-First Ordering + Exog)",
+      "run_id": "us_rate_kr_cpi_20261224_soe_rob_macro",
+      "disposition": "WARNED_ALTERNATIVE",
+      "warning_codes": [
+        "price_puzzle"
+      ],
+      "rationale": "Under recursive Cholesky identification with US_FEDFUNDS ordered first, the impulse responses of all subsequently ordered domestic variables to the US Fed Funds shock are mathematically identical to baseline. However, placing fast-moving auction-market exchange rates behind slow-moving real aggregates (IP, CPI) contradicts standard SOE structural identification conventions."
+    },
+    "rob_no_exog": {
+      "model_name": "Robustness 2 (No Exogenous Controls)",
+      "run_id": "us_rate_kr_cpi_20261224_soe_rob_no_exog",
+      "disposition": "REJECTED_ALTERNATIVE",
+      "warning_codes": [
+        "fx_sign_anomaly",
+        "price_puzzle"
+      ],
+      "rationale": "Omitting global oil prices and financial risk sentiment (VIX) induces severe omitted variable bias. The exchange rate impulse response exhibits an anomalous negative sign (impact -0.0422%, cum 12m -0.0581%), counter-factually indicating KRW appreciation following US monetary tightening. Model fit is significantly worse (AIC -8.9079 vs baseline -9.2680)."
+    }
+  },
+  "comparison": {
+    "baseline": {
+      "run_id": "us_rate_kr_cpi_20261224_soe_base",
+      "model_name": "Baseline (SOE Financial-First + Exog)",
+      "ordering": [
+        "US_FEDFUNDS",
+        "KRW_USD_EXR",
+        "KR_IP",
+        "KR_CPI",
+        "KR_POLICY_RATE"
+      ],
+      "lags": 4,
+      "exog_used": [
+        "OIL_WTI",
+        "VIX"
+      ],
+      "sample_period": "2010-02 ~ 2026-10",
+      "n_obs": 201,
+      "aic": -9.267988298796112,
+      "bic": -7.351397289634344,
+      "min_root_modulus": 1.147067872013714,
+      "max_inv_root_modulus": 0.8717879947630895,
+      "whiteness_pvalue": 0.1180191334274083,
+      "fx_irf_step0": 0.18348011127385022,
+      "fx_irf_step1": -0.10458049613436282,
+      "fx_cum_irf_12m": 0.16853331719107342,
+      "fx_cum_irf_24m": 0.2198462928259031,
+      "cpi_irf_step0": 0.018408441060156364,
+      "cpi_irf_step1": 0.018661912134976703,
+      "cpi_cum_irf_12m": 0.08221103116755499,
+      "cpi_cum_irf_24m": 0.08842859478746719
+    },
+    "rob_macro": {
+      "run_id": "us_rate_kr_cpi_20261224_soe_rob_macro",
+      "model_name": "Robustness 1 (Macro-First Ordering + Exog)",
+      "ordering": [
+        "US_FEDFUNDS",
+        "KR_IP",
+        "KR_CPI",
+        "KRW_USD_EXR",
+        "KR_POLICY_RATE"
+      ],
+      "lags": 4,
+      "exog_used": [
+        "OIL_WTI",
+        "VIX"
+      ],
+      "sample_period": "2010-02 ~ 2026-10",
+      "n_obs": 201,
+      "aic": -9.267988298796114,
+      "bic": -7.351397289634345,
+      "min_root_modulus": 1.1470678720137135,
+      "max_inv_root_modulus": 0.87178799476309,
+      "whiteness_pvalue": 0.11801913342740745,
+      "fx_irf_step0": 0.1834801112738502,
+      "fx_irf_step1": -0.1045804961343632,
+      "fx_cum_irf_12m": 0.16853331719107353,
+      "fx_cum_irf_24m": 0.2198462928259032,
+      "cpi_irf_step0": 0.018408441060156332,
+      "cpi_irf_step1": 0.018661912134976807,
+      "cpi_cum_irf_12m": 0.08221103116755495,
+      "cpi_cum_irf_24m": 0.08842859478746692
+    },
+    "rob_no_exog": {
+      "run_id": "us_rate_kr_cpi_20261224_soe_rob_no_exog",
+      "model_name": "Robustness 2 (No Exogenous Controls)",
+      "ordering": [
+        "US_FEDFUNDS",
+        "KRW_USD_EXR",
+        "KR_IP",
+        "KR_CPI",
+        "KR_POLICY_RATE"
+      ],
+      "lags": 4,
+      "exog_used": [],
+      "sample_period": "2010-02 ~ 2026-10",
+      "n_obs": 201,
+      "aic": -8.907888593659946,
+      "bic": -7.157957672251373,
+      "min_root_modulus": 1.1971981473329663,
+      "max_inv_root_modulus": 0.8352836180274165,
+      "whiteness_pvalue": 0.34297986144880344,
+      "fx_irf_step0": -0.0421685885252304,
+      "fx_irf_step1": -0.10301734100147697,
+      "fx_cum_irf_12m": -0.05809253102693989,
+      "fx_cum_irf_24m": -0.0414325439725575,
+      "cpi_irf_step0": 0.02102412902935593,
+      "cpi_irf_step1": 0.038734471695780995,
+      "cpi_cum_irf_12m": 0.05826317173820191,
+      "cpi_cum_irf_24m": 0.05453541540217699
+    }
+  },
+  "policy_takeaways": [
+    "US monetary tightening transmits to the Korean economy primarily via an immediate and persistent depreciation of the KRW (KRW/USD exchange rate increases by ~0.18% on impact and ~0.17% over 12 months).",
+    "Korean headline CPI exhibits a mild positive cumulative response (+0.082% at 12m), reflecting exchange rate pass-through and imported input cost pressures in the absence of an immediate domestic rate hike.",
+    "Exogenous global factors (oil prices and VIX) are indispensable controls in Korean macro-VAR models: omitting them severely distorts exchange rate dynamics and creates spurious appreciation anomalies.",
+    "Monetary authorities should monitor currency pass-through channels closely when foreign and domestic policy rates diverge, as exchange rate depreciation can exert lingering upward pressure on domestic consumer prices."
+  ]
+}

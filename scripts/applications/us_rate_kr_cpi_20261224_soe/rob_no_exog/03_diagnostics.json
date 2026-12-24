@@ -1,0 +1,50 @@
+{
+  "run_id": "us_rate_kr_cpi_20261224_soe_rob_no_exog",
+  "gate": "03_diagnostics",
+  "depends_on_gate2_sha256": "938849dcedca38628ca7d333655cc664c696900541710233d604f55ed064384e",
+  "reviewed_by": "human_hitl",
+  "metrics": {
+    "run_id": "us_rate_kr_cpi_20261224_soe_rob_no_exog",
+    "model_name": "Robustness 2 (No Exogenous Controls)",
+    "ordering": [
+      "US_FEDFUNDS",
+      "KRW_USD_EXR",
+      "KR_IP",
+      "KR_CPI",
+      "KR_POLICY_RATE"
+    ],
+    "lags": 4,
+    "exog_used": [],
+    "sample_period": "2010-02 ~ 2026-10",
+    "n_obs": 201,
+    "aic": -8.907888593659946,
+    "bic": -7.157957672251373,
+    "min_root_modulus": 1.1971981473329663,
+    "max_inv_root_modulus": 0.8352836180274165,
+    "whiteness_pvalue": 0.34297986144880344,
+    "fx_irf_step0": -0.0421685885252304,
+    "fx_irf_step1": -0.10301734100147697,
+    "fx_cum_irf_12m": -0.05809253102693989,
+    "fx_cum_irf_24m": -0.0414325439725575,
+    "cpi_irf_step0": 0.02102412902935593,
+    "cpi_irf_step1": 0.038734471695780995,
+    "cpi_cum_irf_12m": 0.05826317173820191,
+    "cpi_cum_irf_24m": 0.05453541540217699
+  },
+  "checks": {
+    "stability_roots_gt_1": true,
+    "residual_whiteness_p_ge_0_05": true,
+    "fx_sign_positive": false,
+    "cpi_contractionary": false
+  },
+  "warning_codes": [
+    "fx_sign_anomaly",
+    "price_puzzle"
+  ],
+  "warnings": [
+    "fx_sign_anomaly: KRW/USD response step 0 (-0.0422) or cum12 (-0.0581) is non-positive.",
+    "price_puzzle: KR_CPI cumulative 12m response (+0.0583) is positive following US rate hike."
+  ],
+  "decision": "APPROVED_WITH_CAVEATS",
+  "evaluated_at_utc": "2026-12-24T09:19:16.296091+00:00"
+}

@@ -1,0 +1,137 @@
+{
+  "run_id": "us_rate_kr_cpi_20261224_soe",
+  "mode": "C",
+  "disposition_history": [
+    {
+      "stage": "Stage 7: Disposition & curation",
+      "decision": "save_as_application",
+      "decided_at": "2026-12-24T09:30:51.466729+00:00",
+      "destination": "scripts/applications/us_rate_kr_cpi_20261224_soe/",
+      "rationale": "Mode C SOE empirical application comparing recursive VAR structures and exogenous controls. Sensibility checks passed with documented price puzzle caveat and resolution of FX sign anomaly. Saved as self-contained application for future reference.",
+      "preferred_technical_model": "us_rate_kr_cpi_20261224_soe_base",
+      "dictionary_entry_updated": false,
+      "prior_runs": []
+    }
+  ],
+  "version_history": [
+    {
+      "version": "v1",
+      "created": "2026-12-24T00:00:00.000000+00:00",
+      "status": "completed",
+      "models": {
+        "baseline": "SOE Financial-First + Exogenous Controls (Preferred)",
+        "rob_macro": "Macro-First Recursive Ordering + Exogenous Controls (Warned)",
+        "rob_no_exog": "No Exogenous Controls (Rejected due to FX anomaly)"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "timestamp": "2026-12-24T00:00:00.000000+00:00",
+      "stage": "model_selection",
+      "iteration": 1,
+      "inputs": "Research question: US monetary tightening spillover to Korean CPI and macroeconomy in an SOE framework",
+      "outputs": "VAR(4) with recursive identification and exogenous controls",
+      "decisions": [
+        {
+          "description": "Select VAR framework with SOE ordering and exogenous global controls",
+          "rationale": "Korea is a small open economy subject to global oil and financial risk shocks",
+          "alternatives_considered": "Standard closed-economy VAR, BVAR with Minnesota prior",
+          "knowledge_source": "parametric",
+          "human_confirmed": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "timestamp": "2026-12-24T00:00:00.000000+00:00",
+      "stage": "specification",
+      "iteration": 1,
+      "inputs": "Monthly Korean and US series (2010-01 to 2026-10)",
+      "outputs": "02_spec.json for baseline and 2 robustness variations",
+      "decisions": [
+        {
+          "description": "Specify baseline ordering [US_FEDFUNDS, KRW_USD_EXR, KR_IP, KR_CPI, KR_POLICY_RATE] with OIL_WTI and VIX exog",
+          "rationale": "Financial-first ordering for fast-moving asset prices; global controls prevent omitted variable bias",
+          "alternatives_considered": "Macro-first ordering, level specification, lag order 6",
+          "knowledge_source": "knowledge_base",
+          "human_confirmed": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "timestamp": "2026-12-24T09:19:11.000000+00:00",
+      "stage": "diagnostics",
+      "iteration": 1,
+      "inputs": "Estimation outputs from baseline, rob_macro, and rob_no_exog",
+      "outputs": "03_diagnostics.json across three models",
+      "decisions": [
+        {
+          "description": "Evaluate stability, residual whiteness, FX sign, and price puzzle",
+          "rationale": "Ensure mathematical stability, whiteness of innovations, and check against macroeconomic theory",
+          "alternatives_considered": "Ignore FX sign anomaly and proceed with no-exogenous model",
+          "knowledge_source": "parametric",
+          "human_confirmed": true
+        }
+      ],
+      "flags": [
+        "price_puzzle: KR_CPI cumulative response positive in all 3 models",
+        "fx_sign_anomaly: KRW/USD response non-positive in rob_no_exog"
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T09:30:51.466729+00:00",
+      "stage": "sensibility_check",
+      "iteration": 1,
+      "inputs": "Comparison of IRFs and diagnostic metrics across all 3 specifications",
+      "outputs": "Selection of baseline as preferred technical model; rejection of rob_no_exog; cautionary note on rob_macro",
+      "decisions": [
+        {
+          "description": "Select baseline as preferred_technical_model",
+          "rationale": "Exogenous controls eliminate the negative FX anomaly; SOE financial-first ordering is consistent with asset pricing; achieves superior AIC/BIC; price puzzle transparently flagged with caveats.",
+          "alternatives_considered": "Select rob_no_exog (rejected due to FX sign anomaly), select rob_macro (warned alternative)",
+          "knowledge_source": "user",
+          "human_confirmed": true
+        }
+      ],
+      "flags": [
+        "price_puzzle flagged and sealed with APPROVED_WITH_CAVEATS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T09:30:51.466729+00:00",
+      "stage": "disposition",
+      "iteration": 1,
+      "inputs": "User approval of 3-model comparison and sign anomaly diagnosis",
+      "outputs": "Final seal (04_final.json), conclusion, config, README, replicate script",
+      "decisions": [
+        {
+          "description": "Dispose session as save_as_application under scripts/applications/us_rate_kr_cpi_20261224_soe/",
+          "rationale": "Novel SOE empirical application with complete robustness and sensitivity verification",
+          "alternatives_considered": "Archive only, promote to canonical, discard",
+          "knowledge_source": "user",
+          "human_confirmed": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "timestamp": "2026-12-24T09:30:51.466729+00:00",
+      "stage": "tool_review",
+      "iteration": 1,
+      "inputs": "Inline helper functions in replicate.py (to_ms, load_staging_ms, load_fred_ms, transform_series)",
+      "outputs": "Tool review disposition",
+      "decisions": [
+        {
+          "description": "Keep helper functions ad-hoc within the application scripts",
+          "rationale": "User explicitly instructed not to modify scripts/lib/. The functions contain application-specific date parsing and staging column logic best kept local.",
+          "alternatives_considered": "Promote to scripts/lib/preprocess/ or scripts/lib/data/",
+          "knowledge_source": "user",
+          "human_confirmed": true
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "run_id": "us_rate_kr_cpi_20261224_soe",
+  "status": "COMPLETED",
+  "mode": "C",
+  "current_stage": "Stage 7: Disposition & curation",
+  "disposition": "save_as_application",
+  "active_branches": [
+    "baseline",
+    "rob_macro",
+    "rob_no_exog"
+  ],
+  "preferred_model": "us_rate_kr_cpi_20261224_soe_base",
+  "created_at_utc": "2026-12-24T00:00:00.000000+00:00",
+  "updated_at_utc": "2026-12-24T09:30:51.466729+00:00",
+  "completed_at_utc": "2026-12-24T09:30:51.466729+00:00",
+  "artifacts": {
+    "final": "04_final.json",
+    "conclusion": "research_policy_conclusion.json",
+    "config": "config.yaml",
+    "readme": "README.md",
+    "replicate": "replicate.py",
+    "research_log_md": "research_log.md",
+    "session_research_log": "session_research_log.json"
+  }
+}

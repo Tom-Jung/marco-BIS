@@ -1,0 +1,64 @@
+{
+  "run_id": "us_rate_kr_cpi_20261224_soe_rob_no_exog",
+  "gate": "02_spec",
+  "reviewed_by": "human_hitl",
+  "sample": {
+    "frequency": "M",
+    "start": "2010-01",
+    "end": "2026-10",
+    "effective_start": "2010-02",
+    "effective_end": "2026-10",
+    "n_obs_transformed": 201,
+    "missing_policy": "inner_join_no_interpolation",
+    "note": "Raw sample 2010-01 ~ 2026-10 gives effective post-transformation sample 2010-02 ~ 2026-10 (201 obs)"
+  },
+  "variables": [
+    {
+      "id": "US_FEDFUNDS",
+      "source": "data/fred_md/dataset.csv",
+      "transform": "diff"
+    },
+    {
+      "id": "KRW_USD_EXR",
+      "source": "data/staging/krw_usd_exr.csv",
+      "transform": "log_diff_100"
+    },
+    {
+      "id": "KR_IP",
+      "source": "data/staging/kr_ip.csv",
+      "transform": "log_diff_100"
+    },
+    {
+      "id": "KR_CPI",
+      "source": "data/staging/kr_cpi_total.csv",
+      "transform": "log_diff_100"
+    },
+    {
+      "id": "KR_POLICY_RATE",
+      "source": "data/staging/kr_policy_rate.csv",
+      "transform": "diff"
+    }
+  ],
+  "model": {
+    "family": "VAR",
+    "lags": 4,
+    "identification": "cholesky_recursive",
+    "ordering": [
+      "US_FEDFUNDS",
+      "KRW_USD_EXR",
+      "KR_IP",
+      "KR_CPI",
+      "KR_POLICY_RATE"
+    ],
+    "irf_horizon": 24,
+    "confidence_level": 0.9,
+    "stability_criterion": {
+      "definition": "다항식 특성근(Polynomial roots)의 절댓값 |root| > 1.0 (단위원 외측) 기준. 동반행렬 고유값(역근, Inverse root 1/|root|) 기준으로는 |lambda| < 1.0 (단위원 내측).",
+      "threshold": "min_polynomial_root_modulus > 1.0"
+    }
+  },
+  "exogenous": [],
+  "note": "Robustness 2: Baseline ordering without exogenous control variables (pure endogenous VAR)",
+  "created_at_utc": "2026-12-24T00:00:00.000000+00:00",
+  "decision": "APPROVED"
+}

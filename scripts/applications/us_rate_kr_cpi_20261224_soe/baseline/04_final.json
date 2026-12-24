@@ -1,0 +1,26 @@
+{
+  "run_id": "us_rate_kr_cpi_20261224_soe_base",
+  "gate": "04_final",
+  "depends_on_gate3_sha256": "04c8a418971328daf3043c88f92e10ad35cd84057c043babe2bb9792d9203969",
+  "status": "APPROVED_WITH_CAVEATS",
+  "preferred_role": "preferred_technical_model",
+  "selection_verdict": {
+    "selected": true,
+    "rationale": "Small Open Economy (SOE) financial-first ordering with exogenous controls (OIL_WTI, VIX). Correctly models exchange rate as a fast-clearing asset price, eliminates the negative FX anomaly (impact +0.1835%, cum 12m +0.1685%), achieves optimal statistical fit (AIC -9.2680, BIC -7.3514), exhibits full polynomial stability (min root modulus 1.1471 > 1.0), and has white residuals (p=0.1180). Caveat: persistent positive cumulative CPI response (+0.0822% at 12m) is identified and acknowledged as a price puzzle / exchange-rate cost-push pass-through effect."
+  },
+  "warning_codes": [
+    "price_puzzle"
+  ],
+  "warnings": [
+    "price_puzzle: KR_CPI cumulative 12m response (+0.0822) is positive following US rate hike."
+  ],
+  "artifacts": {
+    "spec": "02_spec.json",
+    "diagnostics": "03_diagnostics.json",
+    "replicate": "replicate.py",
+    "summary": "outputs/summary.json",
+    "irf": "outputs/irf_fedfunds_shock.csv",
+    "sample": "outputs/transformed_sample.csv"
+  },
+  "sealed_at_utc": "2026-12-24T09:30:51.466729+00:00"
+}

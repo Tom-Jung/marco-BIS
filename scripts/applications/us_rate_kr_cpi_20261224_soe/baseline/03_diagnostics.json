@@ -1,0 +1,51 @@
+{
+  "run_id": "us_rate_kr_cpi_20261224_soe_base",
+  "gate": "03_diagnostics",
+  "depends_on_gate2_sha256": "33d191bf71517ea672939f015bb0c4a076ff7226500975b29f3f38e265f6483e",
+  "reviewed_by": "human_hitl",
+  "metrics": {
+    "run_id": "us_rate_kr_cpi_20261224_soe_base",
+    "model_name": "Baseline (SOE Financial-First + Exog)",
+    "ordering": [
+      "US_FEDFUNDS",
+      "KRW_USD_EXR",
+      "KR_IP",
+      "KR_CPI",
+      "KR_POLICY_RATE"
+    ],
+    "lags": 4,
+    "exog_used": [
+      "OIL_WTI",
+      "VIX"
+    ],
+    "sample_period": "2010-02 ~ 2026-10",
+    "n_obs": 201,
+    "aic": -9.267988298796112,
+    "bic": -7.351397289634344,
+    "min_root_modulus": 1.147067872013714,
+    "max_inv_root_modulus": 0.8717879947630895,
+    "whiteness_pvalue": 0.1180191334274083,
+    "fx_irf_step0": 0.18348011127385022,
+    "fx_irf_step1": -0.10458049613436282,
+    "fx_cum_irf_12m": 0.16853331719107342,
+    "fx_cum_irf_24m": 0.2198462928259031,
+    "cpi_irf_step0": 0.018408441060156364,
+    "cpi_irf_step1": 0.018661912134976703,
+    "cpi_cum_irf_12m": 0.08221103116755499,
+    "cpi_cum_irf_24m": 0.08842859478746719
+  },
+  "checks": {
+    "stability_roots_gt_1": true,
+    "residual_whiteness_p_ge_0_05": true,
+    "fx_sign_positive": true,
+    "cpi_contractionary": false
+  },
+  "warning_codes": [
+    "price_puzzle"
+  ],
+  "warnings": [
+    "price_puzzle: KR_CPI cumulative 12m response (+0.0822) is positive following US rate hike."
+  ],
+  "decision": "APPROVED_WITH_CAVEATS",
+  "evaluated_at_utc": "2026-12-24T09:19:11.520515+00:00"
+}
