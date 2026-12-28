@@ -1,0 +1,50 @@
+### 1) Gate 1 데이터 관문 사전 확인 항목 (3가지)
+
+1. **데이터 출처 및 원본 무결성 검증**: 제공된 `data_source` URL(JCR-Econ 2025 복제 저장소의 `data.txt`)이 Kilian (2009) AER 공탁 데이터와 동일한지 확인.
+2. **표본 기간 및 관측치 수 정합성**: `1973-02`부터 `2007-12`까지 총 419개 관측치(`419 obs`)가 누락 없이 연속적인지 확인.
+3. **변수 구성 및 결측치 유무**: 3개 변수열(`dprod`: 원유 생산 증가율, `rea`: 실물경기 지수, `rpo`: 실질유가)이 올바르게 매핑되어 파싱되며 NaN/Inf 등 결측치가 없는지 확인.
+
+---
+
+### 2) Gate 2 사양 초안
+
+```json
+{
+  "run_id": "kilian_hitl_20261222_0131",
+  "target": "kilian_2009_oil_svar",
+  "variables": [
+    "dprod",
+    "rea",
+    "rpo"
+  ],
+  "lag_order": 24,
+  "identification": {
+    "method": "cholesky",
+    "ordering": [
+      "dprod",
+      "rea",
+      "rpo"
+    ],
+    "shock_names": [
+      "oil_supply",
+      "agg_demand",
+      "oil_specific"
+    ]
+  },
+  "targets": {
+    "oil_specific_rpo_impact": 5.94,
+    "oil_specific_rpo_peak": 8.55,
+    "n_vars": 3,
+    "n_lags": 24,
+    "max_eig_modulus": 0.99
+  },
+  "tol": {
+    "oil_specific_rpo_impact": 0.5,
+    "oil_specific_rpo_peak": 0.6,
+    "n_vars": 0.0,
+    "n_lags": 0.0,
+    "max_eig_modulus": 0.05
+  },
+  "decision": "PENDING_HUMAN_REVIEW"
+}
+```

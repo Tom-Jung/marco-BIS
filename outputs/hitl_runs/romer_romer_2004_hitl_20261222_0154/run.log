@@ -1,0 +1,27 @@
+
+*** Romer-Romer shock CSV not found ***
+
+Expected file:   /workspaces/marco-BIS/data/staging/romer_romer_shocks.csv
+Expected layout: a 'date' column (first), then an 'rr_shock' column.
+
+How to obtain the RR shock series:
+  1. Romer-Romer (2004) AER replication archive: openICPSR 116025
+     (https://www.openicpsr.org/openicpsr/project/116025) — original
+     1969M1-1996M12 monthly series.
+  2. Coibion (2012) AEJ:Macro replication archive — extension to 2002.
+  3. Wieland-Yang (2020) JMCB replication archive — extends into the late 2000s.
+  4. Aruoba-Drechsel (2024) — NLP-based extension beyond Greenbook horizon.
+
+Once you have the CSV, place it at the path above and re-run.
+Format example:
+    date,rr_shock
+    1969-01-01,0.005
+    1969-02-01,-0.012
+    ...
+
+======================================================================
+  Romer-Romer (2004) Narrative Monetary Shocks
+  Proxy-SVAR on a 4-variable monthly US macro VAR; RR series as the external instrument
+======================================================================
+
+[1/4] Loading FRED-MD + RR shock series...

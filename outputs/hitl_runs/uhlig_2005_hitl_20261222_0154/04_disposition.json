@@ -1,0 +1,9 @@
+{
+  "run_id": "uhlig_2005_hitl_20261222_0154",
+  "gate_01_data": "APPROVED",
+  "gate_02_spec": "APPROVED",
+  "gate_03_diagnostics": "APPROVED",
+  "disposition": "ACCEPT_AS_REPLICATED",
+  "decision": "APPROVED",
+  "reviewed_by": "human"
+}

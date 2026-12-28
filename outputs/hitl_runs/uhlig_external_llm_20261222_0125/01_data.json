@@ -1,0 +1,7 @@
+{
+  "dataset": "fred_md",
+  "path": "data/fred_md/dataset.csv",
+  "exists": false,
+  "size_bytes": 0,
+  "decision": "PENDING_HUMAN_REVIEW"
+}

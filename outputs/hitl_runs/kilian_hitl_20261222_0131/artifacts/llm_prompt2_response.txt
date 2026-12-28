@@ -1,0 +1,14 @@
+### 1) Gate 3 진단 관문 요약
+- Paper vs Ours 차이: 충격 반응(충격 +0.0001%, 피크 -0.0033%) 및 모델 사양을 포함한 5개 검증 타깃 모두 허용 오차 내 일치함 (5/5 PASS).
+- 고유값 안정성: 최대 고유값 모듈러스가 0.9886(1.0 미만, 오차 -0.0014)으로 단위근에 근접하나 폭발적이지 않고 안정성을 유지함.
+- 잠재적 주의점: statsmodels acorr_lm 함수의 FutureWarning 및 외부 data.txt 원천 URL 가용성 의존성 관리 필요.
+
+### 2) Gate 4 처분 초안
+{
+  "run_id": "kilian_hitl_20261222_0131",
+  "gate_01_data": "PASS (419 obs, 1973-02..2007-12, vars=['dprod', 'rea', 'rpo'])",
+  "gate_02_spec": "PASS (VAR(24), Cholesky recursive identification)",
+  "gate_03_diagnostics": "PASS (5/5 targets OK, max |eig|=0.9886)",
+  "recommended_disposition": "ACCEPT_AS_REPLICATED",
+  "decision": "PENDING_HUMAN_REVIEW"
+}

@@ -1,0 +1,73 @@
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 21%]
+..........sss........................................................... [ 26%]
+..s..................................................................... [ 31%]
+..................................................................s..... [ 36%]
+.s.s..s....s............................................................ [ 42%]
+........................................................................ [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 79%]
+............................................ssssssssssssssssssssssssssss [ 84%]
+ss...............................................ssssssssssss.....ssssss [ 89%]
+s........................sssssssssss..ssss........s..................... [ 94%]
+......................................................................   [100%]
+=============================== warnings summary ===============================
+tests/test_conventions.py::TestStateDependentLPConventions::test_state_zero_everywhere_recovers_expansion_coefficient
+tests/test_lp.py::TestStateDependentLP::test_constant_state_recovers_single_coefficient
+tests/test_lp.py::TestStateDependentLP::test_constant_state_recovers_single_coefficient
+tests/test_lp.py::TestStateDependentLP::test_constant_state_recovers_single_coefficient
+  /workspaces/marco-BIS/scripts/lib/lp.py:1033: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+    fit_e = OLS(y_ok, X_e).fit(
+
+tests/test_conventions.py::TestStateDependentLPConventions::test_state_zero_everywhere_recovers_expansion_coefficient
+  /workspaces/marco-BIS/tests/test_conventions.py:815: UserWarning: state_dependent_lp: 1 (horizon, variable) cell(s) left NaN — the regime-specific shock coefficients are not separately identified there (the shock has no independent variation in one regime after controls).
+    irf_state = lib.state_dependent_lp_irf(
+
+tests/test_conventions.py: 3 warnings
+tests/test_dfm.py: 6 warnings
+tests/test_forecast.py: 2 warnings
+tests/test_gibbs.py: 2 warnings
+tests/test_irf.py: 1 warning
+tests/test_mfvar.py: 1500 warnings
+tests/test_state_space.py: 2 warnings
+tests/test_stochastic_volatility.py: 5 warnings
+tests/test_tvp.py: 11 warnings
+  /workspaces/marco-BIS/scripts/lib/state_space.py:341: FutureWarning: the 'random_state' keyword is deprecated, use 'rng' instead.
+    sim.simulate(random_state=np.random.RandomState(rng.integers(0, 2**31 - 1)))
+
+tests/test_data.py::test_ignore_missing_raises_if_all_missing
+  /workspaces/marco-BIS/tests/test_data.py:257: UserWarning: Series ['NOT_HERE_1', 'NOT_HERE_2'] not found in 'test_ds'; skipping (ignore_missing=True). Available: 3 columns.
+    lib.load_dataset(
+
+tests/test_data.py::test_load_rejects_unsplit_fred_csv_with_pointer[None]
+tests/test_data.py::test_load_rejects_unsplit_fred_csv_with_pointer[2000-01]
+  /workspaces/marco-BIS/scripts/lib/data/loader.py:158: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+    raw = pd.read_csv(csv_path, index_col=0, parse_dates=True)
+
+tests/test_diagnostics.py: 16 warnings
+  /home/codespace/.local/lib/python3.14/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+    return acorr_lm(
+
+tests/test_lp.py::TestConstantControlGuard::test_lp_irf_constant_extra_control_is_inert
+  /workspaces/marco-BIS/scripts/lib/lp.py:220: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+    res = OLS(y_fwd, X).fit(cov_type=cov_type, cov_kwds=cov_kwds)
+
+tests/test_nongaussian_svar.py::TestLabelingUnitInvarianceAndNuAlignment::test_bootstrap_reports_convergence_accounting
+  /workspaces/marco-BIS/tests/test_nongaussian_svar.py:582: UserWarning: residual_bootstrap bands without label_by AND sign_normalization: ICA columns carry an arbitrary permutation and sign PER DRAW, so cross-draw percentile bands are meaningless unless each draw's shocks are re-labelled to the point estimate. Supply label_by={shock: variable} and sign_normalization to make the bands interpretable.
+    irf, diag = lib.nongaussian_svar_irf(
+
+tests/test_preprocess.py::test_aggregate_to_month_end_anchor
+tests/test_preprocess.py::test_aggregate_to_month_end_anchor
+tests/test_preprocess.py::test_aggregate_to_month_end_anchor
+tests/test_preprocess.py::test_aggregate_to_month_end_anchor
+  /home/codespace/.local/lib/python3.14/site-packages/pandas/core/resample.py:2359: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    + Timedelta(days=1, unit=edges_dti.unit).as_unit(edges_dti.unit)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1292 passed, 74 skipped, 1562 warnings in 87.45s (0:01:27)

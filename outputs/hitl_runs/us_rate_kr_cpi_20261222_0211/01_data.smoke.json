@@ -1,0 +1,16 @@
+{
+  "run_id": "us_rate_kr_cpi_20261222_0211",
+  "gate": "01_data",
+  "research_question": "미국 금리 변동이 우리나라 물가지수(CPI)에 미치는 영향 분석",
+  "reviewed_by": "human_hitl",
+  "source_draft": "artifacts/llm_step1_data.txt",
+  "approved_inputs": {
+    "US_FEDFUNDS": "data/fred_md/dataset.csv",
+    "KRW_USD_EXR": "data/staging/krw_usd_exr.csv",
+    "KR_IP": "data/staging/kr_ip.csv",
+    "KR_CPI": "data/staging/kr_cpi_total.csv",
+    "KR_POLICY_RATE": "data/staging/kr_policy_rate.csv"
+  },
+  "decision": "APPROVED",
+  "note": "Staging files verified and approved for Gate 2 specification"
+}

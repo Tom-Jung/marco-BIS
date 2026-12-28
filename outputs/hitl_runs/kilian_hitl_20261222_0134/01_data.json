@@ -1,0 +1,7 @@
+{
+  "run_id": "kilian_hitl_20261222_0134",
+  "target": "kilian_2009_oil_svar",
+  "data_source": "https://raw.githubusercontent.com/richryan/jcre-oil/main/kilianAER2009replication/data.txt",
+  "expected_sample": "1973-02..2007-12 (419 obs)",
+  "decision": "PENDING_HUMAN_REVIEW"
+}

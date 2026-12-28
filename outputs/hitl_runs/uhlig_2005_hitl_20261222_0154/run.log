@@ -1,0 +1,46 @@
+/home/codespace/.local/lib/python3.14/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+======================================================================
+  Uhlig (2005) Sign-Restricted VAR
+======================================================================
+
+[1/4] Loading and transforming data...
+      Sample: 1965-01 to 2003-12 (468 obs, 6 variables)
+
+[2/4] Estimating reduced-form VAR...
+      VAR(12), AIC=-0.6470, T_eff=456, max |eigenvalue|=0.9999
+
+[3/4] Sign-restricted identification (Uhlig 2005)...
+      Restrictions: {'indpro': 0, 'cpi': -1, 'commodity': -1, 'ffr': 1, 'nbreserves': -1, 'tresv': 0}
+      Imposed at horizons 0..5
+      Accepted: 1000/1000 (3.56% rate, 28118 attempts)
+
+[4/4] Writing outputs...
+
+      Output (indpro) response to monetary contraction:
+        Median response of largest magnitude: +0.1576 at month 3
+        90% band includes zero in at least one of months 1-24: YES (consistent with Uhlig)
+        Months (of 24) whose 90% band includes zero: 24
+        90% band entirely below zero across months 3-18: NO (consistent with Uhlig)
+      ->scripts/replications/uhlig_2005_sign_restrictions/outputs/report.html
+      ->scripts/replications/uhlig_2005_sign_restrictions/outputs/numerical_results.json
+      ->scripts/replications/uhlig_2005_sign_restrictions/outputs/research_log.json
+
+==========================================================================================
+Paper-target comparison
+==========================================================================================
+Status  Description                              Paper       Ours       Diff      Tol
+------------------------------------------------------------------------------------------
+ OK     Sample size (monthly 1965-2003)       468.0000   468.0000    +0.0000   6.0000
+ OK     Number of endogenous variables          6.0000     6.0000    +0.0000   0.0000
+ OK     VAR lag order                          12.0000    12.0000    +0.0000   0.0000
+ OK     Max |eigenvalue| regression check (     1.0000     0.9999    -0.0001   0.0500
+ OK     Acceptance rate sanity (sign restri     0.0600     0.0356    -0.0244   0.0400
+ OK     Number of accepted rotations equals  1000.0000  1000.0000    +0.0000   0.0000
+ OK     Uhlig headline check: our 90% band      1.0000     1.0000    +0.0000   0.0000
+ OK     Uhlig headline: output median peak      0.0000     0.1576    +0.1576   0.5000
+------------------------------------------------------------------------------------------
+Summary: 8/8 pass
+==========================================================================================
+
+Done.

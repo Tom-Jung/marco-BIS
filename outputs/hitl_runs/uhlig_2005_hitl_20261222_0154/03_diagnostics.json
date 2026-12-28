@@ -1,0 +1,14 @@
+{
+  "run_id": "uhlig_2005_hitl_20261222_0154",
+  "target": "uhlig_2005_sign_restrictions",
+  "summary": "8/8 pass",
+  "sample_size": 468,
+  "max_eig_modulus": 0.9999,
+  "acceptance_rate": 0.0356,
+  "accepted_rotations": 1000,
+  "indpro_median_peak": 0.1576,
+  "band_includes_zero_all_24m": true,
+  "caveats": ["statsmodels acorr_lm FutureWarning"],
+  "reviewed_by": "human",
+  "decision": "APPROVED"
+}

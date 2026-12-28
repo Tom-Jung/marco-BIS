@@ -1,0 +1,116 @@
+# Application configuration: US Federal Funds Rate and Korean Won/USD Exchange Rate
+# Mode C (Research Design) — Small Open Economy Bayesian VAR with Block Exogeneity
+#
+# All tuneable estimation settings are recorded here explicitly so the script
+# is self-contained and reproducible without loading the repo-root config.yaml.
+
+application:
+  id: "us_ffr_krw_usd_bvar"
+  title: "미국 연방금리와 한국 원/달러 환율의 관계 (SOE BVAR)"
+  subtitle: "7-variable monthly Small Open Economy BVAR with foreign block exogeneity (2010:01–2026:10)"
+  mode: "C"
+  audience: "policy_brief"
+
+data:
+  sample_start: "2010-01"
+  sample_end: "2026-10"
+  frequency: "monthly"
+
+  fred_md_series:
+    oil_wti: "OILPRICEx"
+    vix: "VIXCLSx"
+    us_ffr: "FEDFUNDS"
+
+  staged_ecos_series:
+    kr_ip: "data/staging/kr_ip.csv"
+    kr_cpi: "data/staging/kr_cpi_total.csv"
+    kr_rate: "data/staging/kr_policy_rate.csv"
+    krw_usd: "data/staging/krw_usd_exr.csv"
+
+  variable_order:
+    - "oil_wti"
+    - "vix"
+    - "us_ffr"
+    - "kr_ip"
+    - "kr_cpi"
+    - "kr_rate"
+    - "krw_usd"
+
+  exogenous_block:
+    - "oil_wti"
+    - "vix"
+    - "us_ffr"
+
+  transforms:
+    oil_wti: "log_x_100"
+    vix: "log_x_100"
+    us_ffr: "level"
+    kr_ip: "log_x_100"
+    kr_cpi: "log_x_100"
+    kr_rate: "level"
+    krw_usd: "log_x_100"
+
+  labels:
+    oil_wti: "WTI 국제유가 (log×100)"
+    vix: "미국 VIX (log×100)"
+    us_ffr: "미국 연방금리 (%)"
+    kr_ip: "한국 산업생산 (log×100)"
+    kr_cpi: "한국 소비자물가 (log×100)"
+    kr_rate: "한국 기준금리 (%)"
+    krw_usd: "원/달러 환율 (log×100)"
+
+model:
+  class: "bvar"
+  lags: 6
+  trend: "c"
+  prior:
+    asymmetric: true
+    lambda_1: 0.3           # v2 revision: relaxed from 0.1 -> 0.3 to resolve domestic residual autocorrelation (Stage 4)
+    lambda_2: 0.5
+    lambda_3: 1.0
+    lambda_4: 100.0
+    mu: 1.0
+    delta: 1.0
+    lambda_bex: 0.001
+    rw_deltas: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+diagnostics:
+  max_lag_search: 13
+  ljung_box_lags: [6, 12, 24]
+  arch_lm_lags: 4
+
+irf:
+  method: "cholesky"
+  shock_var: "us_ffr"
+  horizon: 48
+  bands: "parameter_draws"
+  n_draws: 10000
+  credible_intervals: [0.68, 0.90]
+  fevd_horizons: [1, 6, 12, 24, 36, 48]
+
+robustness:
+  v1_tight_prior:
+    enabled: true
+    lambda_1: 0.1
+  lp:
+    enabled: true
+    horizon: 48
+    lags: 6
+    lag_augmented: true
+  alt_foreign_ordering:
+    enabled: true
+    variable_order:
+      - "oil_wti"
+      - "us_ffr"
+      - "vix"
+      - "kr_ip"
+      - "kr_cpi"
+      - "kr_rate"
+      - "krw_usd"
+    exogenous_block:
+      - "oil_wti"
+      - "us_ffr"
+      - "vix"
+
+general:
+  random_seed: 42

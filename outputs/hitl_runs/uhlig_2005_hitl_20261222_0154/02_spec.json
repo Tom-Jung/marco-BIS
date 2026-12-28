@@ -1,0 +1,8 @@
+{
+  "run_id": "uhlig_2005_hitl_20261222_0154",
+  "target": "uhlig_2005_sign_restrictions",
+  "script": "scripts/replications/uhlig_2005_sign_restrictions/replicate.py",
+  "description": "Sign-restricted VAR (output/inflation/FFR)",
+  "decision": "APPROVED",
+  "reviewed_by": "human"
+}

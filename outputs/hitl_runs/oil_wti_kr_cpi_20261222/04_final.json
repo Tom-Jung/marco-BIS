@@ -1,0 +1,11 @@
+{
+  "run_id": "oil_wti_kr_cpi_20261222",
+  "gate": "04_final",
+  "status": "APPROVED",
+  "stability_rule": "max(1 / |roots|) < 1.0",
+  "artifacts_sha256": {
+    "01_data.json": "14b414272d4733894c080733f76ac682304bea79c4743f7cdf846cfb80f14412",
+    "02_spec.json": "e250cfc0dd8feb5e359081bc0eced2bd4ea0eceb7489a2de88a5de9a5c1ec6d6",
+    "03_diagnostics.json": "64eb33f86538de36d2c4fa6ed98db0f6418c893ee9e5ce51884770e4d0a07a96"
+  }
+}

@@ -1,0 +1,117 @@
+### 1. 최소 월별 변수 제안 (5개 변수) 및 권장 출처
+
+미국 금리 변동이 한국 물가(CPI)에 미치는 파급경로(환율 경로, 대외 수요 경로, 국내 정책 대응 등)를 소규모 개방경제(Small Open Economy) SVAR/BVAR 모형으로 분석하기 위한 최소 월별 변수 구성입니다.
+
+| 변수명 | 변수 설명 및 분석상 역할 | 권장 출처 (시리즈 ID / 통계표) | 저장소 내 현황 |
+| :--- | :--- | :--- | :--- |
+| **1. 미국 정책금리** | **외생적 대외 충격원**: 연방기금금리 (Federal Funds Rate) | **FRED** (`FEDFUNDS`) | 보유 (`data/fred_md/dataset.csv`) |
+| **2. 원/달러 환율** | **환율 전가(ERPT) 경로**: 미 금리 변동에 따른 원화 가치 변동 및 수입물가 압력 | **한국은행 ECOS** (`036Y001` 원/달러 환율(매매기준율)) | **미보유 (Missing)** |
+| **3. 한국 실물활동 지표** | **국내 총수요 경로**: 필립스 곡선 압력 통제를 위한 광공업생산지수(계절조정) | **한국은행 ECOS** (`901Y033` 광공업생산지수) | **미보유 (Missing)** |
+| **4. 한국 소비자물가지수** | **핵심 종속변수**: 국내 전반적인 소비자물가 수준(총지수) | **한국은행 ECOS** (`901Y009` 소비자물가지수 총지수) | **부분 보유** (39개 세부품목만 보유, 총지수 단일 시계열 부재) |
+| **5. 한국 정책금리** *(권장)* | **국내 정책반응 통제**: 미 금리 충격에 대응한 한국은행의 내생적 금리조정 통제 | **한국은행 ECOS** (`722Y001` 한국은행 기준금리 또는 콜금리) | **미보유 (Missing)** |
+
+---
+
+### 2. Gate 1 JSON 초안
+
+```json
+{
+  "run_id": "us_rate_kr_cpi_20261222_0211",
+  "research_question": "미국 금리 변동이 우리나라 물가지수(CPI)에 미치는 영향 분석",
+  "required_series": [
+    {
+      "series_key": "US_FEDFUNDS",
+      "name_kr": "미국 연방기금금리",
+      "role": "대외 통화정책 충격 (외생 변수)",
+      "recommended_source": "FRED-MD (FRED)",
+      "source_id": "FEDFUNDS"
+    },
+    {
+      "series_key": "KRW_USD_EXR",
+      "name_kr": "원/달러 환율 (매매기준율 월평균)",
+      "role": "대외 충격 파급경로 (환율 전가 경로)",
+      "recommended_source": "한국은행 ECOS",
+      "source_id": "036Y001"
+    },
+    {
+      "series_key": "KR_IP",
+      "name_kr": "한국 광공업생산지수 (계절조정)",
+      "role": "국내 총수요 및 실물활동 지표",
+      "recommended_source": "한국은행 ECOS",
+      "source_id": "901Y033"
+    },
+    {
+      "series_key": "KR_CPI",
+      "name_kr": "한국 소비자물가지수 총지수",
+      "role": "국내 물가 반응 변수 (핵심 종속변수)",
+      "recommended_source": "한국은행 ECOS",
+      "source_id": "901Y009"
+    },
+    {
+      "series_key": "KR_POLICY_RATE",
+      "name_kr": "한국은행 기준금리 (또는 콜금리 1일물)",
+      "role": "국내 통화정책 반응 통제 변수",
+      "recommended_source": "한국은행 ECOS",
+      "source_id": "722Y001"
+    }
+  ],
+  "available_in_repo": [
+    {
+      "series_key": "US_FEDFUNDS",
+      "file_path": "data/fred_md/dataset.csv",
+      "status": "AVAILABLE",
+      "description": "FRED-MD 내 FEDFUNDS 보유 확인"
+    },
+    {
+      "series_key": "KR_CPI_DISAGGREGATED",
+      "file_path": "data/ecos_cpi/dataset.csv",
+      "status": "PARTIALLY_AVAILABLE",
+      "description": "39개 세부품목 시계열 및 가중치(metadata.csv) 보유. 공식 총지수 단일 시계열은 미보유"
+    }
+  ],
+  "missing_series": [
+    {
+      "series_key": "KRW_USD_EXR",
+      "reason": "원/달러 환율 시계열 미보유 (FRED-MD는 G10 통화 중심)",
+      "options": [
+        "ECOS API 통계표 036Y001 런타임 수집",
+        "FRED API (DEXKOUS) 런타임 수집",
+        "data/staging/ 디렉터리에 CSV 수동 배치"
+      ]
+    },
+    {
+      "series_key": "KR_IP",
+      "reason": "국내 실물활동(광공업생산지수) 시계열 미보유",
+      "options": [
+        "ECOS API 통계표 901Y033 런타임 수집",
+        "통계청 KOSIS 다운로드 후 data/staging/ 배치"
+      ]
+    },
+    {
+      "series_key": "KR_CPI",
+      "reason": "공식 소비자물가지수 총지수 단일 계열 미보유",
+      "options": [
+        "ECOS API 통계표 901Y009 런타임 수집",
+        "기존 data/ecos_cpi/ 39개 세부품목을 가중치 기반으로 집계하여 총지수 대체 사용 승인",
+        "data/staging/ 디렉터리에 CSV 수동 배치"
+      ]
+    },
+    {
+      "series_key": "KR_POLICY_RATE",
+      "reason": "국내 기준금리/콜금리 시계열 미보유",
+      "options": [
+        "ECOS API 통계표 722Y001 런타임 수집",
+        "data/staging/ 디렉터리에 CSV 수동 배치"
+      ]
+    }
+  ],
+  "transform_plan": {
+    "US_FEDFUNDS": "First Difference (ΔR_t) 또는 Minnesota Prior BVAR 적용 시 Level",
+    "KRW_USD_EXR": "Log First Difference (100 * Δln(e_t))",
+    "KR_IP": "Log First Difference (100 * Δln(IP_t))",
+    "KR_CPI": "Log First Difference (100 * Δln(CPI_t))",
+    "KR_POLICY_RATE": "First Difference (Δr_t) 또는 Minnesota Prior BVAR 적용 시 Level"
+  },
+  "decision": "PENDING_HUMAN_REVIEW"
+}
+```

@@ -1,0 +1,94 @@
+{
+  "run_id": "oil_wti_kr_cpi_20261222",
+  "gate": "01_data",
+  "status": "APPROVED",
+  "decision": "APPROVED",
+  "reviewed_by": "human_hitl",
+  "created_at_utc": "2026-12-22T06:31:46.021502+00:00",
+  "research_question": "국제 유가(WTI) 충격 및 원/달러 환율이 우리나라 소비자물가지수(CPI)에 미치는 영향 분석",
+  "approved_inputs": {
+    "KR_CPI": "data/staging/kr_cpi_total.csv",
+    "KRW_USD_EXR": "data/staging/krw_usd_exr.csv",
+    "OIL_WTI": "data/staging_exog/oil_wti.csv"
+  },
+  "series_audit": {
+    "KR_CPI": {
+      "source_path": "data/staging/kr_cpi_total.csv",
+      "source_identifier": "ECOS_4.2.1_0",
+      "input_frequency": "M",
+      "is_daily_input": false,
+      "aggregation_applied": "none",
+      "total_input_rows": 203,
+      "bad_date_count": 0,
+      "bad_value_count": 0,
+      "duplicate_date_count": 0,
+      "is_monotonic_increasing": true,
+      "monthly_obs_count": 203,
+      "date_range": {
+        "start": "2010-01",
+        "end": "2026-11"
+      },
+      "missing_periods_in_range": [],
+      "status": "PASS"
+    },
+    "KRW_USD_EXR": {
+      "source_path": "data/staging/krw_usd_exr.csv",
+      "source_identifier": "ECOS_3.1.2.1_0000001_AVG",
+      "input_frequency": "M",
+      "is_daily_input": false,
+      "aggregation_applied": "none",
+      "total_input_rows": 203,
+      "bad_date_count": 0,
+      "bad_value_count": 0,
+      "duplicate_date_count": 0,
+      "is_monotonic_increasing": true,
+      "monthly_obs_count": 203,
+      "date_range": {
+        "start": "2010-01",
+        "end": "2026-11"
+      },
+      "missing_periods_in_range": [],
+      "status": "PASS"
+    },
+    "OIL_WTI": {
+      "source_path": "data/staging_exog/oil_wti.csv",
+      "source_identifier": "FRED:DCOILWTICO",
+      "input_frequency": "M",
+      "is_daily_input": false,
+      "aggregation_applied": "none",
+      "total_input_rows": 202,
+      "bad_date_count": 0,
+      "bad_value_count": 0,
+      "duplicate_date_count": 0,
+      "is_monotonic_increasing": true,
+      "monthly_obs_count": 202,
+      "date_range": {
+        "start": "2010-01",
+        "end": "2026-10"
+      },
+      "missing_periods_in_range": [],
+      "status": "PASS"
+    }
+  },
+  "overlap_sample": {
+    "frequency": "M",
+    "start": "2010-01",
+    "end": "2026-10",
+    "n_months": 202,
+    "start_limiting_series": [
+      "KR_CPI",
+      "KRW_USD_EXR",
+      "OIL_WTI"
+    ],
+    "end_limiting_series": [
+      "OIL_WTI"
+    ],
+    "note": "Sample strictly bounded by ['OIL_WTI'] ending at 2026-10"
+  },
+  "rules_applied": {
+    "daily_oil_aggregation": "resample(\"MS\").mean() for daily oil price series",
+    "missing_data_policy": "inner_join_no_interpolation",
+    "date_format_standard": "YYYY-MM (Month Start MS equivalent)"
+  },
+  "note": "Gate 1 completed successfully: zero bad dates, zero duplicates, zero missing observations in range. Common overlap period is 2010-01 to 2026-10 (202 months)."
+}

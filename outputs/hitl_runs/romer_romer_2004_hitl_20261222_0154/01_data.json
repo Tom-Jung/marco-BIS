@@ -1,0 +1,8 @@
+{
+  "run_id": "romer_romer_2004_hitl_20261222_0154",
+  "target": "romer_romer_2004_narrative_mp",
+  "dataset": "data/fred_md/dataset.csv",
+  "exists": true,
+  "decision": "APPROVED",
+  "reviewed_by": "human"
+}

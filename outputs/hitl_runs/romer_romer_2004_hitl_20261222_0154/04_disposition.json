@@ -1,0 +1,9 @@
+{
+  "run_id": "romer_romer_2004_hitl_20261222_0154",
+  "gate_01_data": "APPROVED_FRED_MD_ONLY",
+  "gate_02_spec": "APPROVED",
+  "gate_03_diagnostics": "APPROVED_AS_BLOCKED",
+  "disposition": "HOLD_PENDING_RR_SHOCK_CSV",
+  "decision": "APPROVED",
+  "reviewed_by": "human"
+}

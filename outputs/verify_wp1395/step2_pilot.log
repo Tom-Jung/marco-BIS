@@ -1,0 +1,86 @@
+================ scripts/replications/kilian_2009_oil_svar/replicate.py ================
+/home/codespace/.local/lib/python3.14/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+======================================================================
+  Kilian (2009): Not All Oil Price Shocks Are Alike
+======================================================================
+
+[1/4] Loading Kilian's data.txt...
+      419 obs, 1973-02..2007-12, vars=['dprod', 'rea', 'rpo']
+
+[2/4] Estimating reduced-form VAR...
+      VAR(24), T_eff=395, max|eigenvalue|=0.9886
+
+[3/4] Recursive (Cholesky) identification...
+      oil-specific demand -> real oil price: impact=+5.940%, peak=+8.547% at h=2
+
+[4/4] Validating against paper targets + writing outputs...
+      -> outputs/ (numerical_results.json, research_log.json, report.html)
+
+==========================================================================================
+Paper-target comparison
+==========================================================================================
+Status  Description                              Paper       Ours       Diff      Tol
+------------------------------------------------------------------------------------------
+ OK     Oil-specific (precautionary) demand     5.9400     5.9401    +0.0001   0.5000
+ OK     Oil-specific demand shock -> real o     8.5500     8.5467    -0.0033   0.6000
+ OK     Number of endogenous variables (3-v     3.0000     3.0000    +0.0000   0.0000
+ OK     VAR lag order (24 monthly lags)        24.0000    24.0000    +0.0000   0.0000
+ OK     Max |eigenvalue| regression check (     0.9900     0.9886    -0.0014   0.0500
+------------------------------------------------------------------------------------------
+Summary: 5/5 pass
+==========================================================================================
+
+Done.
+EXIT_CODE=0
+================ scripts/replications/uhlig_2005_sign_restrictions/replicate.py ================
+======================================================================
+  Uhlig (2005) Sign-Restricted VAR
+======================================================================
+
+[1/4] Loading and transforming data...
+Traceback (most recent call last):
+  File "/workspaces/marco-BIS/scripts/replications/uhlig_2005_sign_restrictions/replicate.py", line 225, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/workspaces/marco-BIS/scripts/replications/uhlig_2005_sign_restrictions/replicate.py", line 61, in main
+    data = load_and_transform(cfg)
+  File "/workspaces/marco-BIS/scripts/replications/uhlig_2005_sign_restrictions/replicate.py", line 40, in load_and_transform
+    raw = lib.load_dataset(
+        source=cfg["data"]["source"],
+    ...<2 lines>...
+        end=cfg["data"]["sample_end"],
+    )
+  File "/workspaces/marco-BIS/scripts/lib/data/loader.py", line 151, in load_dataset
+    raise FileNotFoundError(
+    ...<3 lines>...
+    )
+FileNotFoundError: Dataset CSV not found at /workspaces/marco-BIS/data/fred_md/dataset.csv.
+Source 'fred_md' is in the registry but the file is missing. See data/fred_md/UPDATE.md for download instructions.
+EXIT_CODE=1
+================ scripts/replications/romer_romer_2004_narrative_mp/replicate.py ================
+======================================================================
+  Romer-Romer (2004) Narrative Monetary Shocks
+  Proxy-SVAR on a 4-variable monthly US macro VAR; RR series as the external instrument
+======================================================================
+
+[1/4] Loading FRED-MD + RR shock series...
+Traceback (most recent call last):
+  File "/workspaces/marco-BIS/scripts/replications/romer_romer_2004_narrative_mp/replicate.py", line 255, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/workspaces/marco-BIS/scripts/replications/romer_romer_2004_narrative_mp/replicate.py", line 109, in main
+    macro = load_macro(cfg)
+  File "/workspaces/marco-BIS/scripts/replications/romer_romer_2004_narrative_mp/replicate.py", line 57, in load_macro
+    raw = lib.load_dataset(
+        source=data_cfg["source"],
+    ...<2 lines>...
+        end=data_cfg.get("sample_end"),
+    )
+  File "/workspaces/marco-BIS/scripts/lib/data/loader.py", line 151, in load_dataset
+    raise FileNotFoundError(
+    ...<3 lines>...
+    )
+FileNotFoundError: Dataset CSV not found at /workspaces/marco-BIS/data/fred_md/dataset.csv.
+Source 'fred_md' is in the registry but the file is missing. See data/fred_md/UPDATE.md for download instructions.
+EXIT_CODE=1

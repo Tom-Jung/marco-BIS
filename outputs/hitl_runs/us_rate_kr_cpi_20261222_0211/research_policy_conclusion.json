@@ -1,0 +1,47 @@
+{
+  "status": "RESEARCH_AND_POLICY_ANALYSIS_COMPLETE",
+  "completed_at_utc": "2026-12-22T05:23:13.298348+00:00",
+  "sample_window": "2010-01 ~ 2026-10",
+  "preferred_technical_model": "us_rate_kr_cpi_20261222_0211_rob2_soe_fx1st",
+  "fx_sign_resolved_in_rob2": true,
+  "comparison": {
+    "BASE(6,level)": {
+      "run_id": "us_rate_kr_cpi_20261222_0211",
+      "min_root_modulus": 1.0199846773002117,
+      "whiteness_pvalue": 0.16799539310912778,
+      "cpi_cum_irf_12m": 0.05245471902859957,
+      "cpi_cum_irf_24m": 0.03743000901085463,
+      "fx_step0": -0.0550865706314697,
+      "fx_step1": -0.1204501855822851,
+      "fx_cum12": -0.1171097691240419,
+      "fx_cum24": -0.023246957601429356
+    },
+    "ROB(4,diff)": {
+      "run_id": "us_rate_kr_cpi_20261222_0211_rob_lags4_rdiff",
+      "min_root_modulus": 1.1971981473329403,
+      "whiteness_pvalue": 0.34297986144880493,
+      "cpi_cum_irf_12m": 0.05826317173820192,
+      "cpi_cum_irf_24m": 0.0545354154021768,
+      "fx_step0": -0.0421685885252304,
+      "fx_step1": -0.1030173410014772,
+      "fx_cum12": -0.05809253102694093,
+      "fx_cum24": -0.04143254397255931
+    },
+    "ROB2(SOE_FX1st+EXOG)": {
+      "run_id": "us_rate_kr_cpi_20261222_0211_rob2_soe_fx1st",
+      "min_root_modulus": 1.147067872013714,
+      "whiteness_pvalue": 0.1180191334274083,
+      "cpi_cum_irf_12m": 0.08221103116755499,
+      "cpi_cum_irf_24m": 0.08842859478746719,
+      "fx_step0": 0.1834801112738502,
+      "fx_step1": -0.1045804961343628,
+      "fx_cum12": 0.16853331719107298,
+      "fx_cum24": 0.21984629282590182
+    }
+  },
+  "policy_takeaways": [
+    "US monetary tightening transmits positively to Korean cumulative 12m/24m CPI across all three specifications, though magnitude is modest and requires confidence-band caveat.",
+    "Technical stability and residual whiteness are substantially stronger under rate first-differences and lag reduction (lags=4) than level VAR(6).",
+    "If FX IRF remains negative under ROB2, report it explicitly as an identification/sample-regime limitation (e.g., risk-on/safe-haven episodes, structural breaks, or need for sign-restricted SVAR/BVAR) rather than claiming confirmed FX-pass-through."
+  ]
+}

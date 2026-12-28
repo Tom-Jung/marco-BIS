@@ -1,0 +1,34 @@
+{
+  "run_id": "us_rate_kr_cpi_20261222_0211_rob_lags4_rdiff",
+  "gate": "03_diagnostics",
+  "depends_on_gate2_sha256": "6df1aa33a296167d3eadb1505c84ff426047995eff1e90c229cb44fd775d9f3e",
+  "reviewed_by": "human_hitl",
+  "metrics": {
+    "run_id": "us_rate_kr_cpi_20261222_0211_rob_lags4_rdiff",
+    "lags": 4,
+    "ordering": [
+      "US_FEDFUNDS",
+      "KR_IP",
+      "KR_CPI",
+      "KRW_USD_EXR",
+      "KR_POLICY_RATE"
+    ],
+    "sample_used": "2010-02 ~ 2026-10",
+    "n_obs_used": 201,
+    "aic": -8.907888593659946,
+    "bic": -7.157957672251373,
+    "min_root_modulus": 1.1971981473329403,
+    "whiteness_pvalue": 0.34297986144880493,
+    "cpi_cum_irf_12m": 0.05826317173820192,
+    "cpi_cum_irf_24m": 0.0545354154021768,
+    "fx_irf_step0": -0.04216858852523042,
+    "fx_irf_step1": -0.1030173410014772,
+    "fx_cum_irf_12m": -0.058092531026940876
+  },
+  "checks": {
+    "stability_roots_gt_1": true,
+    "residual_whiteness_p_ge_0_05": true
+  },
+  "decision": "APPROVED",
+  "evaluated_at_utc": "2026-12-22T05:05:15.688738+00:00"
+}

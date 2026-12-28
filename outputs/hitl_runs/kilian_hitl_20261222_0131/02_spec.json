@@ -1,0 +1,26 @@
+{
+  "run_id": "kilian_hitl_20261222_0131",
+  "target": "kilian_2009_oil_svar",
+  "variables": ["dprod", "rea", "rpo"],
+  "lag_order": 24,
+  "identification": {
+    "method": "cholesky",
+    "ordering": ["dprod", "rea", "rpo"],
+    "shock_names": ["oil_supply", "agg_demand", "oil_specific"]
+  },
+  "targets": {
+    "oil_specific_rpo_impact": 5.94,
+    "oil_specific_rpo_peak": 8.55,
+    "n_vars": 3,
+    "n_lags": 24,
+    "max_eig_modulus": 0.99
+  },
+  "tol": {
+    "oil_specific_rpo_impact": 0.5,
+    "oil_specific_rpo_peak": 0.6,
+    "n_vars": 0.0,
+    "n_lags": 0.0,
+    "max_eig_modulus": 0.05
+  },
+  "decision": "APPROVED"
+}

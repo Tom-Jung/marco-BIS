@@ -1,0 +1,19 @@
+{
+  "run_id": "us_rate_kr_cpi_20261222_0211",
+  "lags": 6,
+  "ordering": [
+    "US_FEDFUNDS",
+    "KR_IP",
+    "KR_CPI",
+    "KRW_USD_EXR",
+    "KR_POLICY_RATE"
+  ],
+  "sample_used": "2010-02 ~ 2026-10",
+  "n_obs_used": 201,
+  "aic": -8.845299314926672,
+  "bic": -6.243684281196514,
+  "min_root_modulus": 1.0199846773002117,
+  "whiteness_pvalue": 0.16799539310912778,
+  "cpi_cum_irf_12m": 0.05245471902859957,
+  "cpi_cum_irf_24m": 0.03743000901085463
+}

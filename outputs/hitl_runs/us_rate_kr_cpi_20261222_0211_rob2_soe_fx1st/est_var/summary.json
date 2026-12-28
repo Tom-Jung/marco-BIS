@@ -1,0 +1,27 @@
+{
+  "run_id": "us_rate_kr_cpi_20261222_0211_rob2_soe_fx1st",
+  "lags": 4,
+  "ordering": [
+    "US_FEDFUNDS",
+    "KRW_USD_EXR",
+    "KR_IP",
+    "KR_CPI",
+    "KR_POLICY_RATE"
+  ],
+  "exog_used": [
+    "OIL_WTI",
+    "VIX"
+  ],
+  "sample_used": "2010-02 ~ 2026-10",
+  "n_obs_used": 201,
+  "aic": -9.267988298796112,
+  "bic": -7.351397289634344,
+  "min_root_modulus": 1.147067872013714,
+  "whiteness_pvalue": 0.1180191334274083,
+  "cpi_cum_irf_12m": 0.08221103116755499,
+  "cpi_cum_irf_24m": 0.08842859478746719,
+  "fx_irf_step0": 0.18348011127385022,
+  "fx_irf_step1": -0.10458049613436282,
+  "fx_cum_irf_12m": 0.16853331719107342,
+  "fx_cum_irf_24m": 0.2198462928259031
+}

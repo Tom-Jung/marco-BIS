@@ -1,0 +1,45 @@
+{
+  "run_id": "oil_wti_kr_cpi_20261222",
+  "gate": "gate_3_diagnostics",
+  "sample": {
+    "start": "2010-01-01",
+    "end": "2026-10-01",
+    "nobs": 202
+  },
+  "input_hashes": {
+    "01_data.json": "14b414272d4733894c080733f76ac682304bea79c4743f7cdf846cfb80f14412",
+    "02_spec.json": "e250cfc0dd8feb5e359081bc0eced2bd4ea0eceb7489a2de88a5de9a5c1ec6d6"
+  },
+  "specs": {
+    "BASE": {
+      "lags": 6,
+      "nobs_used": 195,
+      "aic": 2.269309506838514,
+      "bic": 3.2260324547263783,
+      "max_companion_root": 0.9358569331044487,
+      "is_stable": true,
+      "whiteness_pvalue": 0.07604268853192961,
+      "stability_rule": "max(1 / |roots|) < 1.0"
+    },
+    "ROB": {
+      "lags": 4,
+      "nobs_used": 197,
+      "aic": 2.1903811587135693,
+      "bic": 2.8403555009510395,
+      "max_companion_root": 0.774192388101205,
+      "is_stable": true,
+      "whiteness_pvalue": 0.13563850147043569,
+      "stability_rule": "max(1 / |roots|) < 1.0"
+    },
+    "ROB2": {
+      "lags": 4,
+      "nobs_used": 197,
+      "aic": -1.3334359905617865,
+      "bic": -1.0001158150553917,
+      "max_companion_root": 0.7741923881012046,
+      "is_stable": true,
+      "whiteness_pvalue": 0.05746078028472458,
+      "stability_rule": "max(1 / |roots|) < 1.0"
+    }
+  }
+}

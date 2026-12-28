@@ -1,0 +1,11 @@
+RUN_ID: uhlig_external_llm_20261222_0126
+BRANCH: verify-wp1395
+TARGET_SCRIPT: scripts/replications/uhlig_2005_sign_restrictions/replicate.py
+DATA_CHECK:
+{
+  "dataset": "fred_md",
+  "path": "data/fred_md/dataset.csv",
+  "exists": false,
+  "size_bytes": 0,
+  "decision": "PENDING_HUMAN_REVIEW"
+}

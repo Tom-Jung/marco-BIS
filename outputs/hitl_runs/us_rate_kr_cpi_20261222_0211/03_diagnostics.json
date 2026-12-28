@@ -1,0 +1,41 @@
+{
+  "run_id": "us_rate_kr_cpi_20261222_0211",
+  "gate": "03_diagnostics",
+  "depends_on_gate2_sha256": "cb2a24290285b789003d5e4f3d9feec78d01dae9842d15670e239db9220d3fa2",
+  "reviewed_by": "human_hitl",
+  "metrics": {
+    "run_id": "us_rate_kr_cpi_20261222_0211",
+    "lags": 6,
+    "ordering": [
+      "US_FEDFUNDS",
+      "KR_IP",
+      "KR_CPI",
+      "KRW_USD_EXR",
+      "KR_POLICY_RATE"
+    ],
+    "sample_used": "2010-02 ~ 2026-10",
+    "n_obs_used": 201,
+    "aic": -8.845299314926672,
+    "bic": -6.243684281196514,
+    "min_root_modulus": 1.0199846773002117,
+    "whiteness_pvalue": 0.16799539310912778,
+    "cpi_cum_irf_12m": 0.05245471902859957,
+    "cpi_cum_irf_24m": 0.03743000901085463
+  },
+  "checks": {
+    "stability_roots_gt_1": true,
+    "residual_whiteness_p_ge_0_05": true
+  },
+  "decision": "APPROVED_WITH_CAVEATS",
+  "evaluated_at_utc": "2026-12-22T04:59:02.223316+00:00",
+  "note": "Check economic sign of exchange rate and CPI IRF before Gate 4",
+  "warning_codes": [
+    "fx_sign_anomaly",
+    "rate_persistence_high"
+  ],
+  "warnings": [
+    "fx_sign_anomaly: resp_KRW_USD_EXR is negative at step 0 (-0.055), step 1 (-0.120), and cum12 (-0.117)",
+    "rate_persistence_high: US_FEDFUNDS and KR_POLICY_RATE in level show delayed 12m peak and tail/init > 1.0 (min_root_modulus=1.020)"
+  ],
+  "updated_at_utc": "2026-12-22T05:04:54.194226+00:00"
+}

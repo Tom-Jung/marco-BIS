@@ -1,0 +1,16 @@
+{
+  "run_id": "kilian_hitl_20261222_0131",
+  "target": "kilian_2009_oil_svar",
+  "summary": "5/5 PASS",
+  "max_eig_modulus": 0.9886,
+  "checks": {
+    "oil_specific_rpo_impact": { "paper": 5.94, "ours": 5.9401, "diff": 0.0001, "tol": 0.5, "status": "OK" },
+    "oil_specific_rpo_peak": { "paper": 8.55, "ours": 8.5467, "diff": -0.0033, "tol": 0.6, "status": "OK" }
+  },
+  "caveats": [
+    "statsmodels acorr_lm FutureWarning",
+    "External GitHub data.txt URL dependency"
+  ],
+  "reviewed_by": "human",
+  "decision": "APPROVED"
+}

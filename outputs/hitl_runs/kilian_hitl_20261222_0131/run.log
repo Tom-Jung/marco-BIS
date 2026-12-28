@@ -1,0 +1,33 @@
+/home/codespace/.local/lib/python3.14/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+======================================================================
+  Kilian (2009): Not All Oil Price Shocks Are Alike
+======================================================================
+
+[1/4] Loading Kilian's data.txt...
+      419 obs, 1973-02..2007-12, vars=['dprod', 'rea', 'rpo']
+
+[2/4] Estimating reduced-form VAR...
+      VAR(24), T_eff=395, max|eigenvalue|=0.9886
+
+[3/4] Recursive (Cholesky) identification...
+      oil-specific demand -> real oil price: impact=+5.940%, peak=+8.547% at h=2
+
+[4/4] Validating against paper targets + writing outputs...
+      -> outputs/ (numerical_results.json, research_log.json, report.html)
+
+==========================================================================================
+Paper-target comparison
+==========================================================================================
+Status  Description                              Paper       Ours       Diff      Tol
+------------------------------------------------------------------------------------------
+ OK     Oil-specific (precautionary) demand     5.9400     5.9401    +0.0001   0.5000
+ OK     Oil-specific demand shock -> real o     8.5500     8.5467    -0.0033   0.6000
+ OK     Number of endogenous variables (3-v     3.0000     3.0000    +0.0000   0.0000
+ OK     VAR lag order (24 monthly lags)        24.0000    24.0000    +0.0000   0.0000
+ OK     Max |eigenvalue| regression check (     0.9900     0.9886    -0.0014   0.0500
+------------------------------------------------------------------------------------------
+Summary: 5/5 pass
+==========================================================================================
+
+Done.

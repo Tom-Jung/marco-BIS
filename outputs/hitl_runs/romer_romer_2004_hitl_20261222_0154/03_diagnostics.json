@@ -1,0 +1,9 @@
+{
+  "run_id": "romer_romer_2004_hitl_20261222_0154",
+  "target": "romer_romer_2004_narrative_mp",
+  "status": "STOPPED_AT_DATA_GATE",
+  "missing_file": "data/staging/romer_romer_shocks.csv",
+  "expected_columns": ["date", "rr_shock"],
+  "reviewed_by": "human",
+  "decision": "APPROVED_AS_BLOCKED"
+}
